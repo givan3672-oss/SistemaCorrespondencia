@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIRECCIÓN - COESPRINAY</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Pantalla de Login/Registro -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>📋 DIRECCIÓN - COESPRINAY</h1>
+            <p class="subtitle">Sistema de Gestión de Correspondencia</p>
+
+            <!-- Formulario de Login -->
+            <div id="loginForm" class="form-container">
+                <h2>Iniciar Sesión</h2>
+                <input type="text" id="loginUsername" placeholder="Usuario" class="input-field">
+                <input type="password" id="loginPassword" placeholder="Contraseña" class="input-field">
+                <button onclick="login()" class="btn-primary">Ingresar</button>
+                <p class="switch-form">¿No tienes cuenta? <a href="#" onclick="showRegisterForm()">Regístrate aquí</a></p>
+                <div class="demo-info">
+                    <p><strong>Usuario demo:</strong> admin / admin123</p>
+                </div>
+                <button onclick="clearAllData()" class="btn-danger">🗑️ Limpiar Todos los Datos</button>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div id="registerForm" class="form-container" style="display: none;">
+                <h2>Registro de Usuario</h2>
+                <input type="text" id="regFullName" placeholder="Nombre Completo" class="input-field">
+                <input type="text" id="regUsername" placeholder="Usuario" class="input-field">
+                <input type="password" id="regPassword" placeholder="Contraseña (mínimo 6 caracteres)" class="input-field">
+                <input type="password" id="regPasswordConfirm" placeholder="Confirmar Contraseña" class="input-field">
+                <button onclick="register()" class="btn-primary">Registrarse</button>
+                <p class="switch-form">¿Ya tienes cuenta? <a href="#" onclick="showLoginForm()">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema Principal -->
+    <div id="mainSystem" style="display: none;">
+        <!-- Header con perfil de usuario -->
+        <header class="header">
+            <div class="header-content">
+                <h1>📋 DIRECCIÓN - COESPRINAY</h1>
+                <div class="user-profile" onclick="toggleProfileMenu()">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <strong id="profileName">Usuario</strong>
+                        </div>
+                        <hr>
+                        <button onclick="logout()" class="dropdown-item">🚪 Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Panel de Alertas -->
+        <div class="alerts-panel" id="alertsPanel">
+            <div class="alerts-header">
+                <h3>🔔 Alertas y Notificaciones</h3>
+                <button onclick="toggleAlertsPanel()" class="btn-close">✕</button>
+            </div>
+            <div class="alerts-content" id="alertsContent">
+                <!-- Las alertas se cargarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <div class="stats-container">
+                <div class="stat-card green">
+                    <h3>Vigentes</h3>
+                    <p class="stat-number" id="statVigente">0</p>
+                </div>
+                <div class="stat-card yellow">
+                    <h3>Por Vencer</h3>
+                    <p class="stat-number" id="statPorVencer">0</p>
+                </div>
+                <div class="stat-card red">
+                    <h3>Vencidos</h3>
+                    <p class="stat-number" id="statVencido">0</p>
+                </div>
+                <div class="stat-card blue">
+                    <h3>Total Documentos</h3>
+                    <p class="stat-number" id="statTotal">0</p>
+                </div>
+            </div>
+
+            <!-- Registro de Actividad de Usuarios -->
+            <div class="activity-log">
+                <h3>📊 Registro de Actividad de Usuarios</h3>
+                <div id="activityLogContent" class="activity-content">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <div class="form-section">
+            <h2>Registrar Nueva Correspondencia</h2>
+            <div class="form-grid">
+                <input type="text" id="numeroDocumento" placeholder="Número de Documento" class="input-field">
+                <input type="date" id="fechaRecepcion" class="input-field">
+                <input type="text" id="remitente" placeholder="Remitente" class="input-field">
+                <input type="text" id="asunto" placeholder="Asunto" class="input-field">
+                <input type="date" id="fechaVencimiento" class="input-field">
+                <select id="prioridad" class="input-field">
+                    <option value="">Seleccionar Prioridad</option>
+                    <option value="Alta">Alta</option>
+                    <option value="Media">Media</option>
+                    <option value="Baja">Baja</option>
+                </select>
+                <input type="file" id="archivoPDF" accept=".pdf" class="input-field">
+                <button onclick="agregarDocumento()" class="btn-primary">Agregar Documento</button>
+            </div>
+        </div>
+
+        <!-- Búsqueda y Filtros -->
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="🔍 Buscar por número, remitente o asunto..." class="input-field" onkeyup="filtrarDocumentos()">
+            <select id="filterStatus" class="input-field" onchange="filtrarDocumentos()">
+                <option value="">Todos los estados</option>
+                <option value="vigente">Vigentes</option>
+                <option value="por-vencer">Por Vencer</option>
+                <option value="vencido">Vencidos</option>
+            </select>
+        </div>
+
+        <!-- Botones de Exportación -->
+        <div class="export-buttons">
+            <button onclick="exportarExcel()" class="btn-export">📊 Exportar a Excel</button>
+            <button onclick="exportarPDF()" class="btn-export">📄 Exportar a PDF</button>
+        </div>
+
+        <!-- Tabla de Documentos -->
+        <div class="table-container">
+            <table id="documentosTable">
+                <thead>
+                    <tr>
+                        <th>Estado</th>
+                        <th>N° Documento</th>
+                        <th>Fecha Recepción</th>
+                        <th>Remitente</th>
+                        <th>Asunto</th>
+                        <th>Fecha Vencimiento</th>
+                        <th>Prioridad</th>
+                        <th>Archivo</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="documentosBody">
+                    <!-- Los documentos se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para ver PDF -->
+    <div id="pdfModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <iframe id="pdfViewer" style="width: 100%; height: 80vh;"></iframe>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
